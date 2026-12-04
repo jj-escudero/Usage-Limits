@@ -1,5 +1,10 @@
 import Foundation
 
+enum UsageService: String, Codable, Sendable {
+    case codex
+    case claude
+}
+
 struct UsageWindow: Codable, Sendable {
     let usedPercent: Double
     let windowDurationMins: Int?
@@ -57,11 +62,12 @@ struct SavedUsage: Codable, Sendable {
 enum SharedStore {
     static let groupID = "B9BHHLUPY7.com.jjescudero.usagelimits"
     static let key = "usage.snapshot.v1"
+    static let claudeKey = "usage.claude.snapshot.v1"
     static let refreshRequestKey = "usage.refresh.request.v1"
     static let refreshCompletedKey = "usage.refresh.completed.v1"
 
-    static func load() -> SavedUsage? {
-        guard let data = UserDefaults(suiteName: groupID)?.data(forKey: key)
+    static func load(service: UsageService = .codex) -> SavedUsage? {
+        guard let data = UserDefaults(suiteName: groupID)?.data(forKey: storageKey(for: service))
         else {
             return nil
         }
@@ -70,14 +76,23 @@ enum SharedStore {
     }
 
     @discardableResult
-    static func save(_ value: SavedUsage) -> Bool {
+    static func save(_ value: SavedUsage, service: UsageService = .codex) -> Bool {
         guard let defaults = UserDefaults(suiteName: groupID),
               let data = try? JSONEncoder().encode(value)
         else {
             return false
         }
 
-        defaults.set(data, forKey: key)
+        defaults.set(data, forKey: storageKey(for: service))
         return true
+    }
+
+    private static func storageKey(for service: UsageService) -> String {
+        switch service {
+        case .codex:
+            key
+        case .claude:
+            claudeKey
+        }
     }
 }

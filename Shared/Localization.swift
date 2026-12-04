@@ -2,6 +2,18 @@ import Foundation
 
 /// User-facing copy lives in Localizable.strings; these keys are shared by app and widget.
 enum L10n {
+    static var widgetConfigure: String {
+        text("widget.configure")
+    }
+
+    static var widgetConfigureInstructions: String {
+        text("widget.configure.instructions")
+    }
+
+    static var claudeNoData: String {
+        text("claude.no_data")
+    }
+
     static var appName: String {
         text("app.name")
     }

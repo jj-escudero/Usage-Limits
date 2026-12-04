@@ -31,3 +31,9 @@
 "error.codex_generic" = "Error de Codex";
 "widget.description" = "Consulta los límites de tu suscripción.";
 "intent.refresh.description" = "Solicita al agente una consulta sin abrir la aplicación.";
+
+"widget.service" = "Servicio";
+"widget.configure" = "Configurar widget";
+"widget.configure.description" = "Elige el servicio que quieres mostrar.";
+"widget.configure.instructions" = "Haz clic derecho en el widget para configurar Codex o Claude.";
+"claude.no_data" = "Todavía no hay datos de Claude disponibles.";

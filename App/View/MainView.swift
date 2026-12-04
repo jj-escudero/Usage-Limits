@@ -12,11 +12,6 @@ struct BackgroundMenu<Model: UsageViewModelProtocol>: View {
             NSApplication.shared.activate(ignoringOtherApps: true)
         }
 
-        Button(L10n.menuRefresh) {
-            model.refresh()
-        }
-        .disabled(!model.loggedIn || model.refreshing || model.connecting)
-
         if model.backgroundNeedsApproval {
             Button(L10n.menuBackgroundEnable) {
                 SMAppService.openSystemSettingsLoginItems()
@@ -36,13 +31,7 @@ struct MainView<Model: UsageViewModelProtocol>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            UsageView(
-                saved: model.saved,
-                onRefresh: {
-                    model.refresh()
-                },
-                refreshing: model.refreshing || model.connecting
-            )
+            UsageView(saved: model.saved)
             .padding(20)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 16))
             .overlay {

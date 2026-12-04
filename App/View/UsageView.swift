@@ -1,41 +1,9 @@
 import SwiftUI
-import AppIntents
-
-struct RefreshUsageIntent: AppIntent {
-    static let title: LocalizedStringResource = "usage.refresh"
-    static let description = IntentDescription("intent.refresh.description")
-    static let openAppWhenRun = false
-
-    func perform() async throws -> some IntentResult {
-        guard let defaults = UserDefaults(suiteName: SharedStore.groupID)
-        else {
-            return .result()
-        }
-
-        let request = UUID().uuidString
-        defaults.set(request, forKey: SharedStore.refreshRequestKey)
-        defaults.synchronize()
-
-        // The background agent handles the request; completion causes WidgetKit
-        // to request a new timeline. Give a stalled CLI a bounded time to finish.
-
-        for _ in 0..<40 {
-            try await Task.sleep(for: .milliseconds(500))
-
-            if defaults.string(forKey: SharedStore.refreshCompletedKey) == request {
-                break
-            }
-        }
-
-        return .result()
-    }
-}
 
 struct UsageView: View {
     let saved: SavedUsage?
     var compact = false
-    var onRefresh: (() -> Void)? = nil
-    var refreshing = false
+    var service: UsageService = .codex
 
     var body: some View {
         VStack(alignment: .leading, spacing: compact ? 4 : 4) {
@@ -43,7 +11,7 @@ struct UsageView: View {
                 Image(systemName: "chart.bar.fill")
                     .foregroundStyle(.mint)
 
-                Text(L10n.usageTitle)
+                Text(service == .codex ? "Codex" : "Claude")
                     .font(.headline)
 
                 Spacer()
@@ -58,14 +26,8 @@ struct UsageView: View {
 
             if let snapshot = saved?.snapshot {
                 snapshotView(snapshot)
-            } else {
-                if compact {
-                    loginPromptView()
-                } else {
-                    Text(L10n.usageNoData)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+            } else if !compact {
+                noDataMessage()
             }
 
             if let message = saved?.message {
@@ -78,6 +40,30 @@ struct UsageView: View {
         .frame(maxWidth: .infinity,
                maxHeight: compact ? .infinity : nil,
                alignment: .topLeading)
+        .overlay(alignment: .center) {
+            if compact,
+               saved?.snapshot == nil {
+                emptyStateView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func emptyStateView() -> some View {
+        VStack(spacing: 4) {
+            if service == .codex {
+                loginPromptView()
+            } else {
+                noDataMessage()
+            }
+        }
+        .multilineTextAlignment(.center)
+    }
+
+    private func noDataMessage() -> some View {
+        Text(service == .claude ? L10n.claudeNoData : L10n.usageNoData)
+            .font(.caption)
+            .foregroundStyle(.secondary)
     }
 
     @ViewBuilder
@@ -96,28 +82,10 @@ struct UsageView: View {
                alignment: .center)
 
         if let updated = saved?.updatedAt {
-            HStack(spacing: 6) {
-                Text(L10n.lastUpdated(updated.formatted(date: .omitted, time: .shortened)))
-                    .invalidatableContent(compact)
-
-                if compact {
-                    Button(intent: RefreshUsageIntent()) {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(L10n.usageRefresh))
-                } else if let onRefresh {
-                    Button(action: onRefresh) {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(refreshing)
-                    .accessibilityLabel(Text(L10n.usageRefresh))
-                    .help(L10n.usageRefresh)
-                }
-            }
-            .font(.caption2)
-            .foregroundStyle(.secondary)
+            Text(L10n.lastUpdated(updated.formatted(date: .omitted, time: .shortened)))
+                .invalidatableContent(compact)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
         }
     }
 
