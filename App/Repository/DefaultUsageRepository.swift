@@ -10,11 +10,23 @@ struct DefaultUsageRepository: UsageRepository {
         self.local = local
     }
 
-    func cachedUsage() -> SavedUsage? { local.load() }
-    func isLoggedIn() async throws -> Bool { try await remote.isLoggedIn() }
-    func connect() async throws { try await remote.connect() }
+    func cachedUsage() -> SavedUsage? {
+        local.load()
+    }
+
+    func isLoggedIn() async throws -> Bool {
+        try await remote.isLoggedIn()
+    }
+
+    func connect() async throws {
+        try await remote.connect()
+    }
+
     func refreshUsage() async throws -> SavedUsage {
-        let usage = SavedUsage(snapshot: try await remote.readUsage(), updatedAt: .now, message: nil, isDemo: false)
+        let usage = SavedUsage(snapshot: try await remote.readUsage(),
+                               updatedAt: .now,
+                               message: nil,
+                               isDemo: false)
         try local.save(usage)
         return usage
     }

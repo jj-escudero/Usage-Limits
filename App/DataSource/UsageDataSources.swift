@@ -7,9 +7,23 @@ protocol UsageRemoteDataSource: Sendable {
 }
 
 struct CodexUsageDataSource: UsageRemoteDataSource {
-    func isLoggedIn() async throws -> Bool { try await Task.detached(priority: .userInitiated) { try CodexClient.isLoggedIn() }.value }
-    func connect() async throws { try await Task.detached(priority: .userInitiated) { try CodexClient.login() }.value }
-    func readUsage() async throws -> RateSnapshot { try await Task.detached(priority: .userInitiated) { try CodexClient.read() }.value }
+    func isLoggedIn() async throws -> Bool {
+        try await Task.detached(priority: .userInitiated) {
+            try CodexClient.isLoggedIn()
+        }.value
+    }
+
+    func connect() async throws {
+        try await Task.detached(priority: .userInitiated) {
+            try CodexClient.login()
+        }.value
+    }
+
+    func readUsage() async throws -> RateSnapshot {
+        try await Task.detached(priority: .userInitiated) {
+            try CodexClient.read()
+        }.value
+    }
 }
 
 protocol UsageLocalDataSource: Sendable {
@@ -18,9 +32,13 @@ protocol UsageLocalDataSource: Sendable {
 }
 
 struct AppGroupUsageDataSource: UsageLocalDataSource {
-    func load() -> SavedUsage? { SharedStore.load() }
+    func load() -> SavedUsage? {
+        SharedStore.load()
+    }
+
     func save(_ usage: SavedUsage) throws {
-        guard SharedStore.save(usage) else {
+        guard SharedStore.save(usage)
+        else {
             throw CodexError.failed(L10n.sharedSaveError)
         }
     }
