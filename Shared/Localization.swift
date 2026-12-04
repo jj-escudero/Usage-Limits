@@ -14,6 +14,90 @@ enum L10n {
         text("claude.no_data")
     }
 
+    static var claudeConnect: String {
+        text("claude.connect")
+    }
+
+    static var returnToCodex: String {
+        text("claude.return_codex")
+    }
+
+    static var claudeInstructions: String {
+        text("claude.instructions")
+    }
+
+    static var claudeOpenTerminal: String {
+        text("claude.open_terminal")
+    }
+
+    static var claudeStatusLineInstructions: String {
+        text("claude.statusline.instructions")
+    }
+
+    static var claudeConfigure: String {
+        text("claude.configure")
+    }
+
+    static var claudeSetupSuccess: String {
+        text("claude.setup.success")
+    }
+
+    static var claudeInvalidSettings: String {
+        text("claude.setup.invalid_settings")
+    }
+
+    static var claudeExistingStatusLine: String {
+        text("claude.setup.existing_statusline")
+    }
+
+    static var claudeHelperUnavailable: String {
+        text("claude.setup.helper_unavailable")
+    }
+
+    static var claudeCredentialsUnavailable: String {
+        text("claude.credentials_unavailable")
+    }
+
+    static var claudeUnauthorized: String {
+        text("claude.unauthorized")
+    }
+
+    static var claudeRateLimited: String {
+        text("claude.rate_limited")
+    }
+
+    static var claudeUsageUnavailable: String {
+        text("claude.usage_unavailable")
+    }
+
+    static var claudeInvalidResponse: String {
+        text("claude.invalid_response")
+    }
+
+    static var claudeFieldsUnavailable: String {
+        text("claude.fields_unavailable")
+    }
+
+    static var claudeFieldAbsent: String {
+        text("claude.field_absent")
+    }
+
+    static var claudeFieldNull: String {
+        text("claude.field_null")
+    }
+
+    static var claudeFieldPresent: String {
+        text("claude.field_present")
+    }
+
+    static func claudeMissingLimits(_ fields: String) -> String {
+        String(format: text("claude.missing_limits"), fields)
+    }
+
+    static func claudeHTTPStatus(_ status: Int) -> String {
+        String(format: text("claude.http_status"), Int64(status))
+    }
+
     static var appName: String {
         text("app.name")
     }
@@ -52,6 +136,18 @@ enum L10n {
 
     static var usageWeekly: String {
         text("usage.weekly")
+    }
+
+    static var usageDaily: String {
+        text("usage.daily")
+    }
+
+    static var usageSpend: String {
+        text("usage.spend")
+    }
+
+    static var usageResetUnavailable: String {
+        text("usage.reset_unavailable")
     }
 
     static var usageRefresh: String {
@@ -136,6 +232,10 @@ enum L10n {
 
     static func remaining(_ percent: Int) -> String {
         String(format: text("usage.remaining"), Int64(percent))
+    }
+
+    static func spendOf(_ used: String, _ limit: String) -> String {
+        String(format: text("usage.spend_of"), used, limit)
     }
 
     static func backgroundRegistrationError(_ message: String) -> String {

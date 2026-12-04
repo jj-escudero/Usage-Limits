@@ -30,3 +30,19 @@ struct UsageUseCases: UsageUseCasesProtocol {
         try await repository.refreshUsage()
     }
 }
+
+protocol ClaudeSetupUseCaseProtocol: Sendable {
+    func installStatusLine() throws
+}
+
+struct ClaudeSetupUseCase: ClaudeSetupUseCaseProtocol {
+    private let dataSource: any ClaudeSetupDataSource
+
+    init(dataSource: any ClaudeSetupDataSource = ClaudeStatusLineSetup()) {
+        self.dataSource = dataSource
+    }
+
+    func installStatusLine() throws {
+        try dataSource.installStatusLine()
+    }
+}

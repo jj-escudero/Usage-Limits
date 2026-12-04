@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A000000000000000000000E1 /* ClaudeUsageDataSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A000000000000000000000E0 /* ClaudeUsageDataSource.swift */; };
 		A00000000000000000000080 /* UsageLimitsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000040 /* UsageLimitsApp.swift */; };
 		A00000000000000000000081 /* CodexClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000041 /* CodexClient.swift */; };
 		A00000000000000000000082 /* Usage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000043 /* Usage.swift */; };
@@ -53,6 +54,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A000000000000000000000E0 /* ClaudeUsageDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeUsageDataSource.swift; sourceTree = "<group>"; };
 		A00000000000000000000020 /* Usage Limits.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Usage Limits.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000021 /* Usage Limits Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = "Usage Limits Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000040 /* UsageLimitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLimitsApp.swift; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 		A000000000000000000000D5 /* DataSource */ = {
 			isa = PBXGroup;
 			children = (
+				A000000000000000000000E0 /* ClaudeUsageDataSource.swift */,
 				A00000000000000000000041 /* CodexClient.swift */,
 				A000000000000000000000A3 /* UsageDataSources.swift */,
 				A000000000000000000000A6 /* BackgroundAgentManager.swift */,
@@ -296,6 +299,7 @@
 				"$(SRCROOT)/Agent/UsageLimitsAgent.swift",
 				"$(SRCROOT)/Agent/com.jjescudero.usagelimits.agent.plist",
 				"$(SRCROOT)/App/DataSource/CodexClient.swift",
+				"$(SRCROOT)/App/DataSource/ClaudeUsageDataSource.swift",
 				"$(SRCROOT)/App/Repository/UsageRepository.swift",
 				"$(SRCROOT)/App/UseCase/UsageUseCases.swift",
 				"$(SRCROOT)/App/DataSource/UsageDataSources.swift",
@@ -323,6 +327,7 @@
 				A00000000000000000000080 /* UsageLimitsApp.swift in Sources */,
 				A000000000000000000000D8 /* MainView.swift in Sources */,
 				A00000000000000000000081 /* CodexClient.swift in Sources */,
+				A000000000000000000000E1 /* ClaudeUsageDataSource.swift in Sources */,
 				A00000000000000000000082 /* Usage.swift in Sources */,
 				A00000000000000000000083 /* UsageView.swift in Sources */,
 				A000000000000000000000C1 /* Localization.swift in Sources */,

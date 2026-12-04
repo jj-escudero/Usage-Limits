@@ -54,10 +54,20 @@ struct UsageView: View {
             if service == .codex {
                 loginPromptView()
             } else {
-                noDataMessage()
+                claudeLoginPromptView()
             }
         }
         .multilineTextAlignment(.center)
+    }
+
+    @ViewBuilder
+    private func claudeLoginPromptView() -> some View {
+        Link(destination: URL(string: "usagelimits://claude")!) {
+            Label(L10n.claudeConnect, systemImage: "person.crop.circle.badge.plus")
+        }
+        .font(.caption.bold())
+
+        noDataMessage()
     }
 
     private func noDataMessage() -> some View {
@@ -74,8 +84,21 @@ struct UsageView: View {
                     .invalidatableContent(compact)
             }
 
-            meter(L10n.usageWeekly, window: snapshot.weekly)
-                .invalidatableContent(compact)
+            if let daily = snapshot.daily {
+                meter(L10n.usageDaily, window: daily)
+                    .invalidatableContent(compact)
+            }
+
+            if snapshot.weekly != nil ||
+               (service == .codex && snapshot.spend == nil) {
+                meter(L10n.usageWeekly, window: snapshot.weekly)
+                    .invalidatableContent(compact)
+            }
+
+            if let spend = snapshot.spend {
+                spendMeter(spend)
+                    .invalidatableContent(compact)
+            }
         }
         .frame(maxWidth: .infinity,
                maxHeight: compact ? .infinity : nil,
@@ -87,6 +110,54 @@ struct UsageView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func spendMeter(_ spend: SpendUsage) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(L10n.usageSpend)
+                    .font(.caption.weight(.medium))
+
+                Spacer()
+
+                Text(spendDescription(spend))
+                    .font(.caption.bold())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+
+            if let limit = spend.limit,
+               limit > 0 {
+                ProgressView(value: min(spend.used / limit, 1))
+                    .tint(meterColor(for: max(0, 100 - spend.used / limit * 100)))
+            }
+
+            if spend.limit != nil {
+                spendResetView(spend)
+            }
+        }
+    }
+
+    private func spendResetView(_ spend: SpendUsage) -> some View {
+        let text = spend.resetDate.map {
+            L10n.nextReset($0.formatted(date: .abbreviated, time: .shortened))
+        } ?? L10n.usageResetUnavailable
+
+        return Text(text)
+            .font(.caption2)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+    }
+
+    private func spendDescription(_ spend: SpendUsage) -> String {
+        let used = spend.used.formatted(.currency(code: spend.currency))
+
+        guard let limit = spend.limit
+        else {
+            return used
+        }
+
+        return L10n.spendOf(used, limit.formatted(.currency(code: spend.currency)))
     }
 
     @ViewBuilder
